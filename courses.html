@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="courses-section">
+    <h1 class="page-title">Available Courses</h1>
+    <p class="page-subtitle">Learn Python and Web Development with these curated videos.</p>
+
+    <div class="courses-grid">
+        {% for course in courses %}
+        <div class="course-card">
+            <div class="video-container">
+                <iframe 
+                    src="https://www.youtube.com/embed/{{ course.youtube_id }}" 
+                    title="{{ course.name }}" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="course-info">
+                <h3>{{ course.name }}</h3>
+                <p>Learn the fundamentals of this module.</p>
+                <a href="https://www.youtube.com/watch?v={{ course.youtube_id }}" target="_blank" class="btn-video">
+                    <i class="fab fa-youtube"></i> Watch on YouTube
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
